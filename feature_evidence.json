@@ -1,0 +1,360 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-homepage-with-an-animated-hero-section-headline-subheadline-dual-cta-buttons-live-counting-statistics-strip-e-g-users-meals-generated-success-rate-rating-a-3-step-how-it-works-visual-flow-a-feature-highlights-grid-a-testimonials-carousel-and-trust-badges",
+      "featureTitle": "Implement a Homepage with an animated hero section (headline, subheadline, dual CTA buttons), live-counting statistics strip (e.g. users, meals generated, success rate, rating), a 3-step 'How It Works' visual flow, a feature highlights grid, a testimonials carousel, and trust badges.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AnimatedCounter.tsx",
+        "frontend/src/components/TestimonialsCarousel.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-ai-consultation-page-with-a-multi-step-intake-form-collecting-health-goals-dietary-restrictions-allergies-activity-level-age-weight-and-height-after-submission-display-a-simulated-ai-generated-personalized-nutrition-summary-and-redirect-prompt-to-the-dashboard",
+      "featureTitle": "Build an AI Consultation page with a multi-step intake form collecting health goals, dietary restrictions, allergies, activity level, age, weight, and height. After submission, display a simulated AI-generated personalized nutrition summary and redirect prompt to the dashboard.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/AIConsultationPage.tsx",
+        "frontend/src/utils/aiSimulation.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-features-page-that-showcases-platform-capabilities-through-illustrated-feature-cards-covering-ai-meal-planning-recipe-library-progress-tracking-shopping-list-generation-nutritionist-chat-and-dietary-customization",
+      "featureTitle": "Create a Features page that showcases platform capabilities through illustrated feature cards covering: AI meal planning, recipe library, progress tracking, shopping list generation, nutritionist chat, and dietary customization.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/FeaturesPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-pricing-page-with-three-plan-tiers-free-pro-premium-each-tier-lists-included-features-a-price-and-a-cta-button-include-a-monthly-annual-billing-toggle-that-recalculates-prices-with-an-annual-discount-highlight-the-recommended-plan-visually",
+      "featureTitle": "Build a Pricing page with three plan tiers (Free, Pro, Premium). Each tier lists included features, a price, and a CTA button. Include a monthly/annual billing toggle that recalculates prices with an annual discount. Highlight the recommended plan visually.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/FAQAccordion.tsx",
+        "frontend/src/components/PricingCard.tsx",
+        "frontend/src/pages/PricingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-user-dashboard-page-accessible-only-to-authenticated-users-display-a-personalized-greeting-today-s-caloric-summary-ring-chart-macro-breakdown-bar-chart-upcoming-meals-for-the-day-a-recent-activity-feed-and-quick-action-cards-linking-to-meal-plan-ai-chat-progress-and-shopping-list",
+      "featureTitle": "Build a User Dashboard page accessible only to authenticated users. Display a personalized greeting, today's caloric summary ring chart, macro breakdown bar chart, upcoming meals for the day, a recent activity feed, and quick-action cards linking to Meal Plan, AI Chat, Progress, and Shopping List.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CalorieRingChart.tsx",
+        "frontend/src/components/MacroBarChart.tsx",
+        "frontend/src/components/QuickActionCard.tsx",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-meal-plan-view-page-showing-a-weekly-schedule-grid-mon-sun-with-breakfast-lunch-dinner-and-snack-slots-per-day-allow-users-to-click-any-slot-to-see-meal-details-name-calories-macros-prep-time-provide-a-regenerate-button-that-swaps-meals-with-new-simulated-ai-suggestions",
+      "featureTitle": "Create a Meal Plan View page showing a weekly schedule grid (Mon–Sun) with breakfast, lunch, dinner, and snack slots per day. Allow users to click any slot to see meal details (name, calories, macros, prep time). Provide a 'Regenerate' button that swaps meals with new simulated AI suggestions.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/MealDetailModal.tsx",
+        "frontend/src/pages/MealPlanPage.tsx",
+        "frontend/src/utils/mealGenerator.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-recipe-library-page-with-a-searchable-filterable-grid-of-recipe-cards-filters-include-dietary-type-vegan-keto-paleo-etc-meal-category-breakfast-lunch-dinner-snack-prep-time-and-calorie-range-each-card-shows-recipe-name-image-placeholder-macros-badge-and-an-add-to-meal-plan-action",
+      "featureTitle": "Build a Recipe Library page with a searchable, filterable grid of recipe cards. Filters include dietary type (vegan, keto, paleo, etc.), meal category (breakfast, lunch, dinner, snack), prep time, and calorie range. Each card shows recipe name, image placeholder, macros badge, and an 'Add to Meal Plan' action.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/RecipeCard.tsx",
+        "frontend/src/data/mockRecipes.ts",
+        "frontend/src/pages/RecipeLibraryPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-progress-tracking-page-with-line-charts-for-weight-over-time-calorie-adherence-over-time-and-macro-trend-bars-include-a-log-entry-form-for-users-to-add-daily-weight-and-notes-display-streak-counters-and-milestone-badges",
+      "featureTitle": "Create a Progress Tracking page with line charts for weight over time, calorie adherence over time, and macro trend bars. Include a log-entry form for users to add daily weight and notes. Display streak counters and milestone badges.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/MilestoneBadges.tsx",
+        "frontend/src/components/ProgressCharts.tsx",
+        "frontend/src/pages/ProgressTrackingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-shopping-list-page-that-auto-generates-a-consolidated-ingredient-list-from-the-user-s-current-week-s-meal-plan-display-items-grouped-by-category-produce-protein-dairy-grains-pantry-allow-users-to-check-off-purchased-items-add-custom-items-and-clear-the-list",
+      "featureTitle": "Build a Shopping List page that auto-generates a consolidated ingredient list from the user's current week's meal plan. Display items grouped by category (Produce, Protein, Dairy, Grains, Pantry). Allow users to check off purchased items, add custom items, and clear the list.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ShoppingListCategory.tsx",
+        "frontend/src/pages/ShoppingListPage.tsx",
+        "frontend/src/utils/shoppingListGenerator.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-ai-chat-page-with-a-chat-interface-styled-as-a-conversation-with-nutribot-implement-simulated-ai-responses-using-a-library-of-pre-built-intent-matched-responses-covering-nutrition-questions-meal-suggestions-calorie-queries-and-motivational-messages-chat-history-persists-to-the-backend-per-user",
+      "featureTitle": "Build an AI Chat page with a chat interface styled as a conversation with 'NutriBot'. Implement simulated AI responses using a library of pre-built intent-matched responses covering nutrition questions, meal suggestions, calorie queries, and motivational messages. Chat history persists to the backend per user.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ChatMessageBubble.tsx",
+        "frontend/src/components/QuickReplyChips.tsx",
+        "frontend/src/components/TypingIndicator.tsx",
+        "frontend/src/pages/AIChatPage.tsx",
+        "frontend/src/utils/chatbotResponses.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-settings-page-where-authenticated-users-can-view-and-update-their-profile-name-email-display-avatar-color-dietary-preferences-notification-preferences-toggles-and-account-actions-logout-delete-account",
+      "featureTitle": "Create a Settings page where authenticated users can view and update their profile (name, email display, avatar color), dietary preferences, notification preferences toggles, and account actions (logout, delete account).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/DeleteAccountModal.tsx",
+        "frontend/src/pages/SettingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-about-us-page-featuring-a-brand-story-section-a-team-grid-with-member-cards-name-role-avatar-placeholder-bio-a-company-mission-statement-and-a-press-media-mentions-strip",
+      "featureTitle": "Build an About Us page featuring a brand story section, a team grid with member cards (name, role, avatar placeholder, bio), a company mission statement, and a press/media mentions strip.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/TeamMemberCard.tsx",
+        "frontend/src/pages/AboutUsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-blog-page-with-a-featured-article-hero-a-filterable-article-card-grid-by-category-nutrition-fitness-recipes-wellness-and-a-newsletter-signup-form-include-at-least-8-mock-blog-articles-with-title-category-tag-date-read-time-and-excerpt",
+      "featureTitle": "Build a Blog page with a featured article hero, a filterable article card grid (by category: Nutrition, Fitness, Recipes, Wellness), and a newsletter signup form. Include at least 8 mock blog articles with title, category tag, date, read-time, and excerpt.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ArticleDetailModal.tsx",
+        "frontend/src/components/BlogArticleCard.tsx",
+        "frontend/src/components/NewsletterSignupForm.tsx",
+        "frontend/src/data/mockBlogArticles.ts",
+        "frontend/src/pages/BlogPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-contact-support-page-with-a-contact-form-name-email-subject-message-a-faq-accordion-with-at-least-8-entries-and-a-support-channel-section-email-chat-office-hours",
+      "featureTitle": "Build a Contact/Support page with a contact form (name, email, subject, message), a FAQ accordion with at least 8 entries, and a support channel section (email, chat, office hours).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ContactForm.tsx",
+        "frontend/src/components/SupportChannelCard.tsx",
+        "frontend/src/pages/ContactSupportPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-consistent-visual-theme-across-all-14-pages-using-primary-green-4caf50-secondary-blue-2196f3-accent-orange-ff9800-poppins-for-headings-inter-for-body-text-neumorphic-card-styles-with-soft-shadows-gradient-accents-micro-interaction-hover-effects-scroll-triggered-fade-up-animations-and-a-fixed-header-with-mobile-hamburger-navigation",
+      "featureTitle": "Apply a consistent visual theme across all 14 pages using: primary green (#4CAF50), secondary blue (#2196F3), accent orange (#FF9800), Poppins for headings, Inter for body text, neumorphic card styles with soft shadows, gradient accents, micro-interaction hover effects, scroll-triggered fade-up animations, and a fixed header with mobile hamburger navigation.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Footer.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/hooks/useScrollAnimation.ts",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-a-custom-logo-mark-and-a-hero-illustration-for-the-homepage-the-logo-should-be-a-stylized-leaf-combined-with-a-brain-or-circuit-motif-in-green-the-hero-illustration-should-show-a-smartphone-displaying-a-meal-plan-dashboard-surrounded-by-floating-food-icons-apple-avocado-broccoli-salmon-on-a-light-gradient-background",
+      "featureTitle": "Generate a custom logo mark and a hero illustration for the Homepage. The logo should be a stylized leaf combined with a brain or circuit motif in green. The hero illustration should show a smartphone displaying a meal plan dashboard surrounded by floating food icons (apple, avocado, broccoli, salmon) on a light gradient background.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/pages/BlogPage.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

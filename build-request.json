@@ -1,0 +1,381 @@
+{
+  "kind": "build_request",
+  "title": "NutriAI Pro - Full-Stack AI Nutritionist Platform (14 Pages)",
+  "projectName": "NutriAI Pro",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Set up Internet Identity authentication with a Motoko backend actor that stores and manages user profiles, meal plans, progress logs, shopping lists, and chat history per authenticated user.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-5"
+        ],
+        "quotes": [
+          "Internet Identity authentication with Motoko backend for real data persistence"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Motoko actor exposes functions to create/read/update user profiles keyed by principal",
+        "Meal plans, progress entries, shopping list items, and AI chat messages are persisted per user",
+        "All write operations require authenticated principal",
+        "Unauthenticated principals receive empty or error responses"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a Homepage with an animated hero section (headline, subheadline, dual CTA buttons), live-counting statistics strip (e.g. users, meals generated, success rate, rating), a 3-step 'How It Works' visual flow, a feature highlights grid, a testimonials carousel, and trust badges.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Homepage with hero, statistics, how-it-works, testimonials, and trust badges"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section displays headline with gradient text, subheadline, and two CTA buttons",
+        "Statistics strip animates counters on scroll-into-view",
+        "How It Works section shows 3 numbered steps with connecting line",
+        "Testimonials cycle automatically with manual dot navigation",
+        "Page is fully responsive on mobile, tablet, and desktop"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build an AI Consultation page with a multi-step intake form collecting health goals, dietary restrictions, allergies, activity level, age, weight, and height. After submission, display a simulated AI-generated personalized nutrition summary and redirect prompt to the dashboard.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "AI Consultation page with multi-step intake form and simulated AI response logic"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form has at least 4 steps with a visible progress bar",
+        "Each step validates required fields before advancing",
+        "After final submission a loading animation plays for 2–3 seconds",
+        "A simulated AI nutrition summary is rendered with macros, caloric target, and recommendations",
+        "Consultation data is saved to the backend for authenticated users"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a Features page that showcases platform capabilities through illustrated feature cards covering: AI meal planning, recipe library, progress tracking, shopping list generation, nutritionist chat, and dietary customization.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Features page showcasing platform capabilities"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 6 feature cards with icon, title, and description",
+        "Cards animate in on scroll using staggered fade-up transitions",
+        "Section includes a mid-page CTA banner"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a Pricing page with three plan tiers (Free, Pro, Premium). Each tier lists included features, a price, and a CTA button. Include a monthly/annual billing toggle that recalculates prices with an annual discount. Highlight the recommended plan visually.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Pricing page with plan comparison and CTA"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Three pricing cards displayed side by side (stacked on mobile)",
+        "Toggle switches between monthly and annual pricing",
+        "Annual prices show a discount badge",
+        "Recommended plan is visually differentiated (border, badge, or elevated card)",
+        "FAQ accordion section below the pricing cards"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a User Dashboard page accessible only to authenticated users. Display a personalized greeting, today's caloric summary ring chart, macro breakdown bar chart, upcoming meals for the day, a recent activity feed, and quick-action cards linking to Meal Plan, AI Chat, Progress, and Shopping List.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "User Dashboard with personalized overview and stats"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard is unreachable without Internet Identity login",
+        "Caloric ring chart and macro bar chart render using Chart.js with real or seeded data",
+        "Today's meals list pulls from the user's saved meal plan",
+        "Quick-action cards navigate to the correct sub-pages",
+        "Page is responsive and collapses gracefully on mobile"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create a Meal Plan View page showing a weekly schedule grid (Mon–Sun) with breakfast, lunch, dinner, and snack slots per day. Allow users to click any slot to see meal details (name, calories, macros, prep time). Provide a 'Regenerate' button that swaps meals with new simulated AI suggestions.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Meal Plan View page with daily/weekly meal schedule"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Weekly grid displays all 7 days with 4 meal slots each",
+        "Clicking a slot opens a detail modal or side panel",
+        "Regenerate triggers a loading state then updates the slot with a new mock meal",
+        "Meal plan data persists to the backend for authenticated users",
+        "Mobile view collapses to a day-by-day accordion"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Build a Recipe Library page with a searchable, filterable grid of recipe cards. Filters include dietary type (vegan, keto, paleo, etc.), meal category (breakfast, lunch, dinner, snack), prep time, and calorie range. Each card shows recipe name, image placeholder, macros badge, and an 'Add to Meal Plan' action.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Recipe Library with browsing and filtering"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 20 mock recipes pre-loaded",
+        "Search filters results in real-time without page reload",
+        "Filter sidebar or top filter bar with multiple simultaneous filter support",
+        "'Add to Meal Plan' button saves the recipe to the user's meal plan via backend call",
+        "Empty state message shown when no recipes match filters"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create a Progress Tracking page with line charts for weight over time, calorie adherence over time, and macro trend bars. Include a log-entry form for users to add daily weight and notes. Display streak counters and milestone badges.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Progress Tracking page with charts and metrics"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Weight and calorie line charts render with Chart.js using stored backend data",
+        "Log entry form submits new data point and chart updates immediately",
+        "Streak counter shows consecutive days with logged entries",
+        "At least 3 milestone badge types (e.g. 7-day streak, first 5 lb lost, 30 days logged)",
+        "Historical data table below charts with delete option per entry"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Build a Shopping List page that auto-generates a consolidated ingredient list from the user's current week's meal plan. Display items grouped by category (Produce, Protein, Dairy, Grains, Pantry). Allow users to check off purchased items, add custom items, and clear the list.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Shopping List page auto-generated from meal plans"
+        ]
+      },
+      "acceptanceCriteria": [
+        "List auto-populates from active meal plan ingredients on page load",
+        "Items grouped by category with category headers",
+        "Checkbox marks item as purchased with visual strikethrough",
+        "Custom item input appends to the relevant category",
+        "Checked state persists to backend",
+        "'Clear All' button resets checked states; 'Regenerate' repopulates from current meal plan"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Build an AI Chat page with a chat interface styled as a conversation with 'NutriBot'. Implement simulated AI responses using a library of pre-built intent-matched responses covering nutrition questions, meal suggestions, calorie queries, and motivational messages. Chat history persists to the backend per user.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "AI Chat interface with simulated nutritionist responses"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Chat UI shows user messages on the right and NutriBot messages on the left with avatar",
+        "NutriBot replies within 1–2 second simulated delay with a typing indicator",
+        "Responses are contextually matched to at least 10 distinct intent categories",
+        "Suggested quick-reply chips appear below each NutriBot message",
+        "Full conversation history is saved to and loaded from the backend"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create a Settings page where authenticated users can view and update their profile (name, email display, avatar color), dietary preferences, notification preferences toggles, and account actions (logout, delete account).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Settings page for user profile and preferences"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Profile section allows editing name and selecting avatar color/initial",
+        "Dietary preferences section mirrors the options from the AI Consultation intake form",
+        "Changes are saved to the backend with a success toast notification",
+        "Logout calls Internet Identity disconnect",
+        "Delete account triggers a confirmation modal before wiping backend data for the principal"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Build an About Us page featuring a brand story section, a team grid with member cards (name, role, avatar placeholder, bio), a company mission statement, and a press/media mentions strip.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "About Us page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Brand story section with headline and supporting paragraphs",
+        "Team grid with at least 4 mock team member cards",
+        "Mission statement displayed in a visually distinct quote or banner block",
+        "Press strip with at least 4 placeholder media logos"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Build a Blog page with a featured article hero, a filterable article card grid (by category: Nutrition, Fitness, Recipes, Wellness), and a newsletter signup form. Include at least 8 mock blog articles with title, category tag, date, read-time, and excerpt.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Blog page with articles"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Featured hero article at top with large image area, title, and read more CTA",
+        "Category filter tabs narrow displayed articles",
+        "At least 8 mock article cards in the grid",
+        "Newsletter signup form with email input and submit button (no backend needed)",
+        "Clicking an article card shows a mock article detail modal or expanded view"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Build a Contact/Support page with a contact form (name, email, subject, message), a FAQ accordion with at least 8 entries, and a support channel section (email, chat, office hours).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Contact/Support page with form"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Contact form validates all fields before submission",
+        "Submission shows a success confirmation message (no backend needed)",
+        "FAQ accordion expands/collapses individual entries with smooth animation",
+        "Support channel cards display clearly with icons"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Apply a consistent visual theme across all 14 pages using: primary green (#4CAF50), secondary blue (#2196F3), accent orange (#FF9800), Poppins for headings, Inter for body text, neumorphic card styles with soft shadows, gradient accents, micro-interaction hover effects, scroll-triggered fade-up animations, and a fixed header with mobile hamburger navigation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Responsive design with color palette (#4CAF50, #2196F3, #FF9800), Poppins/Inter typography, neumorphic elements, and animations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages use the defined color palette consistently",
+        "Poppins applied to all headings; Inter to all body text",
+        "Cards use neumorphic box-shadow style",
+        "Scroll-triggered animations activate when elements enter the viewport",
+        "Fixed header collapses to hamburger menu on screens below 768px",
+        "Footer present on all public pages with navigation links and social icons"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Generate a custom logo mark and a hero illustration for the Homepage. The logo should be a stylized leaf combined with a brain or circuit motif in green. The hero illustration should show a smartphone displaying a meal plan dashboard surrounded by floating food icons (apple, avocado, broccoli, salmon) on a light gradient background.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "AI-powered personalized nutrition"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logo image used in the header and favicon area",
+        "Hero illustration rendered on the Homepage hero section",
+        "Both images served from frontend/public/assets/generated"
+      ]
+    }
+  ],
+  "constraints": [
+    "All AI responses must be simulated client-side — no external LLM API calls",
+    "Authentication must use Internet Identity only",
+    "All Motoko logic must remain in a single main actor file",
+    "Immutable frontend paths (hooks, ui components, main.tsx) must not be modified"
+  ],
+  "nonGoals": [
+    "Real payment processing or Stripe integration",
+    "Email/SMS notifications or push notifications",
+    "Real-time WebSocket features",
+    "Native mobile app",
+    "External database integration",
+    "Actual registered dietitian or medical advice functionality"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Stylized logo mark combining a green leaf shape with a brain/neural circuit motif, on transparent background (nutriai-logo.dim_200x200.png)",
+      "Homepage hero illustration: a smartphone showing a colorful meal plan dashboard, surrounded by floating food icons including an apple, avocado, broccoli, and salmon fillet, on a soft light-green-to-blue gradient background (hero-illustration.dim_800x600.png)",
+      "Abstract green healthy eating banner with vegetables, fruits, and grains arranged artfully on a clean white background (blog-hero-banner.dim_1200x400.png)"
+    ],
+    "edits": []
+  }
+}

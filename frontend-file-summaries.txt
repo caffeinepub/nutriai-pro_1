@@ -1,0 +1,20 @@
+{
+  "frontend/src/pages/ProgressTrackingPage.tsx": "Progress tracking page with weight/calorie charts, a log-entry form that saves to the backend, streak counter, milestone badges, and a historical data table. Requires authentication.",
+  "frontend/src/pages/ShoppingListPage.tsx": "Shopping list page with `useMemo` moved before the early return to fix the conditional hook error; groups items by category, supports check-off, custom item addition, and backend persistence.",
+  "frontend/src/pages/AIChatPage.tsx": "AI chat page with NutriBot conversation interface, typing indicator, quick-reply chips, simulated intent-matched responses, and full chat history persisted to the backend. Requires authentication.",
+  "frontend/src/pages/SettingsPage.tsx": "Settings page with `flex-shrink-0` updated to `shrink-0` in the avatar preview section.",
+  "frontend/src/pages/AboutUsPage.tsx": "About Us page with brand story, values grid, mission statement banner, team member cards, press mentions strip, and a CTA section.",
+  "frontend/src/pages/BlogPage.tsx": "Blog page with a featured article hero using the generated banner image, category filter tabs, article card grid, article detail modal, and newsletter signup form.",
+  "frontend/src/pages/ContactSupportPage.tsx": "Contact/Support page with `flex-shrink-0` updated to `shrink-0` in the quick info section.",
+  "frontend/src/components/ChatMessageBubble.tsx": "Chat message bubble component with `flex-shrink-0` replaced by `shrink-0` for Tailwind v3 compliance.",
+  "frontend/src/components/MealDetailModal.tsx": "Meal detail modal showing name, macros, ingredients, and regenerate action, with `flex-shrink-0` updated to `shrink-0`.",
+  "frontend/src/components/PricingCard.tsx": "Pricing plan card with recommended badge, feature list, and CTA button, with `flex-shrink-0` updated to `shrink-0`.",
+  "frontend/src/components/RecipeCard.tsx": "Recipe card displaying emoji, macros, prep time, and add-to-meal-plan button, with `flex-shrink-0` updated to `shrink-0`.",
+  "frontend/src/components/ShoppingListCategory.tsx": "Shopping list category section with checkboxes and remove buttons, with both `flex-shrink-0` instances updated to `shrink-0`.",
+  "frontend/src/components/TypingIndicator.tsx": "Animated typing indicator with three bouncing dots and NutriBot avatar, with `flex-shrink-0` updated to `shrink-0`.",
+  "frontend/src/pages/AIConsultationPage.tsx": "Multi-step AI consultation form with `flex-shrink-0` updated to `shrink-0` in the recommendations list.",
+  "frontend/src/pages/DashboardPage.tsx": "User dashboard with `useMemo` moved before early return and `flex-shrink-0` updated to `shrink-0`.",
+  "frontend/src/pages/FeaturesPage.tsx": "Features page with `flex-shrink-0` updated to `shrink-0` in feature highlight bullet points.",
+  "frontend/src/pages/HomePage.tsx": "Homepage with `flex-shrink-0` updated to `shrink-0` in the trust badges section.",
+  "frontend/src/pages/MealPlanPage.tsx": "Meal plan page with `useMemo` moved before early return and `flex-shrink-0` updated to `shrink-0`."
+}

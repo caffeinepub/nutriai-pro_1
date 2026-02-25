@@ -1,0 +1,626 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "NutriAI Pro - Frontend Implementation Plan",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Implement Homepage with hero section, statistics, how-it-works, features, testimonials, and trust badges",
+      "acceptanceCriteria": [
+        "Hero section displays headline with gradient text, subheadline, and two CTA buttons",
+        "Statistics strip animates counters on scroll-into-view",
+        "How It Works section shows 3 numbered steps with connecting line",
+        "Testimonials cycle automatically with manual dot navigation",
+        "Page is fully responsive on mobile, tablet, and desktop"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the main Homepage component with hero section (headline with gradient, subheadline, dual CTA buttons), animated statistics strip with counters that animate on scroll-into-view, a 3-step How It Works visual flow with numbered steps and connecting line, feature highlights grid, testimonials carousel with auto-cycle and manual dot navigation, and trust badges section. Use the generated hero illustration from frontend/public/assets/generated/hero-illustration.dim_800x600.png as the hero image. Ensure full responsiveness across mobile, tablet, and desktop breakpoints."
+        },
+        {
+          "path": "frontend/src/components/AnimatedCounter.tsx",
+          "operation": "create",
+          "description": "Create a reusable animated counter component that detects when it enters the viewport using Intersection Observer and animates from 0 to the target number with smooth easing. Accept props for target value, duration, and optional suffix (e.g., '+', '%')."
+        },
+        {
+          "path": "frontend/src/components/TestimonialsCarousel.tsx",
+          "operation": "create",
+          "description": "Create a testimonials carousel component that auto-cycles through testimonials every 5 seconds and includes manual dot navigation controls. Display testimonial text, author name, role, and rating stars. Implement smooth slide transitions."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for HomePage at path '/' using React Router. Ensure the route is publicly accessible without authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build AI Consultation page with multi-step intake form and simulated AI nutrition summary",
+      "acceptanceCriteria": [
+        "Form has at least 4 steps with a visible progress bar",
+        "Each step validates required fields before advancing",
+        "After final submission a loading animation plays for 2–3 seconds",
+        "A simulated AI nutrition summary is rendered with macros, caloric target, and recommendations",
+        "Consultation data is saved to the backend for authenticated users"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AIConsultationPage.tsx",
+          "operation": "create",
+          "description": "Create the AI Consultation page with a multi-step form (at least 4 steps) collecting health goals, dietary restrictions, allergies, activity level, age, weight, and height. Include a visible progress bar showing current step. Validate required fields before allowing step advancement. After final submission, display a loading animation for 2-3 seconds, then render a simulated AI-generated personalized nutrition summary with macros, caloric target, and recommendations. For authenticated users, save consultation data to the backend using saveCallerUserProfile. Include a redirect prompt to the dashboard after completion."
+        },
+        {
+          "path": "frontend/src/components/MultiStepForm.tsx",
+          "operation": "create",
+          "description": "Create a reusable multi-step form wrapper component that manages step navigation, progress tracking, and validation state. Accept props for steps array, current step index, onNext, onPrev, and validation callbacks."
+        },
+        {
+          "path": "frontend/src/utils/aiSimulation.ts",
+          "operation": "create",
+          "description": "Create utility functions for simulating AI nutrition analysis. Include a function that takes user intake data (goals, restrictions, activity level, age, weight, height) and returns a mock nutrition summary with calculated daily caloric target, macro breakdown (protein, carbs, fat percentages), and personalized recommendations based on the input data."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for AIConsultationPage at path '/consultation'. Make it publicly accessible but save data only for authenticated users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create Features page showcasing platform capabilities with illustrated feature cards",
+      "acceptanceCriteria": [
+        "At least 6 feature cards with icon, title, and description",
+        "Cards animate in on scroll using staggered fade-up transitions",
+        "Section includes a mid-page CTA banner"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/FeaturesPage.tsx",
+          "operation": "create",
+          "description": "Create the Features page showcasing platform capabilities through at least 6 illustrated feature cards covering: AI meal planning, recipe library, progress tracking, shopping list generation, nutritionist chat, and dietary customization. Each card includes an icon, title, and description. Implement scroll-triggered staggered fade-up animations using Intersection Observer. Include a mid-page CTA banner encouraging users to get started."
+        },
+        {
+          "path": "frontend/src/components/FeatureCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable feature card component with neumorphic styling, icon slot, title, description, and scroll-triggered fade-up animation. Use soft shadows and gradient accents consistent with the theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for FeaturesPage at path '/features' as a publicly accessible page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build Pricing page with three plan tiers and monthly/annual toggle",
+      "acceptanceCriteria": [
+        "Three pricing cards displayed side by side (stacked on mobile)",
+        "Toggle switches between monthly and annual pricing",
+        "Annual prices show a discount badge",
+        "Recommended plan is visually differentiated (border, badge, or elevated card)",
+        "FAQ accordion section below the pricing cards"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PricingPage.tsx",
+          "operation": "create",
+          "description": "Create the Pricing page with three plan tiers (Free, Pro, Premium). Display cards side by side on desktop, stacked on mobile. Each tier lists included features, price, and a CTA button. Include a monthly/annual billing toggle that recalculates prices with an annual discount (show discount badge). Highlight the recommended plan (Pro) with a visual badge, elevated card, or accent border. Below the pricing cards, add a FAQ accordion section with at least 5 common pricing questions."
+        },
+        {
+          "path": "frontend/src/components/PricingCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable pricing card component that displays plan name, price, billing period, feature list with checkmarks, CTA button, and optional recommended badge. Support visual elevation for highlighted plans."
+        },
+        {
+          "path": "frontend/src/components/FAQAccordion.tsx",
+          "operation": "create",
+          "description": "Create a reusable FAQ accordion component that displays a list of questions and answers. Support expand/collapse with smooth animation. Only one item expanded at a time."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for PricingPage at path '/pricing' as a publicly accessible page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build User Dashboard page with personalized greeting, charts, meals, activity feed, and quick-action cards",
+      "acceptanceCriteria": [
+        "Dashboard is unreachable without Internet Identity login",
+        "Caloric ring chart and macro bar chart render using Chart.js with real or seeded data",
+        "Today's meals list pulls from the user's saved meal plan",
+        "Quick-action cards navigate to the correct sub-pages",
+        "Page is responsive and collapses gracefully on mobile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "create",
+          "description": "Create the User Dashboard page accessible only to authenticated users. Display personalized greeting with user name, today's caloric summary ring chart (using Chart.js), macro breakdown bar chart, upcoming meals for the day fetched from the user's meal plan, a recent activity feed, and quick-action cards linking to Meal Plan, AI Chat, Progress, and Shopping List pages. Use the authorization component to require authentication. Load user profile and meal plan data from backend. Ensure responsive design that collapses gracefully on mobile."
+        },
+        {
+          "path": "frontend/src/components/CalorieRingChart.tsx",
+          "operation": "create",
+          "description": "Create a ring/doughnut chart component using Chart.js to visualize daily calorie consumption vs. target. Display consumed calories in the center. Accept props for consumed and target values."
+        },
+        {
+          "path": "frontend/src/components/MacroBarChart.tsx",
+          "operation": "create",
+          "description": "Create a horizontal bar chart component using Chart.js to display macro breakdown (protein, carbs, fat) with percentage bars. Color-code each macro consistently with the theme."
+        },
+        {
+          "path": "frontend/src/components/QuickActionCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable quick-action card component with icon, title, description, and onClick navigation handler. Use neumorphic card styling with hover effects."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create a custom hook that fetches the current user's profile using the authorization component's getCallerUserProfile backend method. Use React Query for caching and loading state management. Return profile data, loading state, and error state. Ensure proper dependency on actor availability to prevent flash of profile setup modal."
+        },
+        {
+          "path": "frontend/src/hooks/useMealPlan.ts",
+          "operation": "create",
+          "description": "Create a custom hook that fetches and manages the user's meal plan data using getMealPlan backend method. Accept weekOf timestamp parameter. Use React Query for caching. Return meal plan data, loading state, and error state."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for DashboardPage at path '/dashboard'. Wrap with authentication guard to ensure only authenticated users can access it."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create Meal Plan View page with weekly schedule grid and regenerate functionality",
+      "acceptanceCriteria": [
+        "Weekly grid displays all 7 days with 4 meal slots each",
+        "Clicking a slot opens a detail modal or side panel",
+        "Regenerate triggers a loading state then updates the slot with a new mock meal",
+        "Meal plan data persists to the backend for authenticated users",
+        "Mobile view collapses to a day-by-day accordion"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MealPlanPage.tsx",
+          "operation": "create",
+          "description": "Create the Meal Plan View page showing a weekly schedule grid (Mon-Sun) with breakfast, lunch, dinner, and snack slots per day. Clicking any slot opens a meal detail modal showing name, calories, macros, and prep time. Include a 'Regenerate' button for each slot that triggers a loading state and swaps the meal with a new simulated AI suggestion. Save meal plan changes to backend using saveMealPlan. On mobile, collapse the grid to a day-by-day accordion. Require authentication using the authorization component."
+        },
+        {
+          "path": "frontend/src/components/MealPlanGrid.tsx",
+          "operation": "create",
+          "description": "Create a weekly meal plan grid component displaying 7 days with 4 meal slots each. Each slot shows meal name and calorie badge. Support onClick handlers for slot selection. Responsive layout that collapses to accordion on mobile."
+        },
+        {
+          "path": "frontend/src/components/MealDetailModal.tsx",
+          "operation": "create",
+          "description": "Create a modal component that displays detailed meal information including name, meal type, calories, macro breakdown (protein, carbs, fat), and prep time. Include a close button and action buttons for regenerate or remove."
+        },
+        {
+          "path": "frontend/src/utils/mealGenerator.ts",
+          "operation": "create",
+          "description": "Create utility functions for generating mock meal data. Include functions to generate random meals by meal type (breakfast, lunch, dinner, snack) with realistic names, calorie ranges, macro distributions, and prep times. Export a function to swap a meal with a new suggestion."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for MealPlanPage at path '/meal-plan'. Wrap with authentication guard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Build Recipe Library page with searchable, filterable grid of recipe cards",
+      "acceptanceCriteria": [
+        "At least 20 mock recipes pre-loaded",
+        "Search filters results in real-time without page reload",
+        "Filter sidebar or top filter bar with multiple simultaneous filter support",
+        "'Add to Meal Plan' button saves the recipe to the user's meal plan via backend call",
+        "Empty state message shown when no recipes match filters"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/RecipeLibraryPage.tsx",
+          "operation": "create",
+          "description": "Create the Recipe Library page with a searchable, filterable grid of at least 20 pre-loaded mock recipe cards. Include search input that filters in real-time and a filter sidebar/bar supporting dietary type (vegan, keto, paleo, etc.), meal category (breakfast, lunch, dinner, snack), prep time range, and calorie range. Support multiple simultaneous filters. Each card shows recipe name, image placeholder, macros badge, and 'Add to Meal Plan' button. Handle empty state when no recipes match filters. For authenticated users, 'Add to Meal Plan' saves the recipe via addMeal backend method."
+        },
+        {
+          "path": "frontend/src/components/RecipeCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable recipe card component displaying recipe name, image placeholder, macros badge (calories, protein, carbs, fat), prep time, and 'Add to Meal Plan' action button. Use neumorphic card styling with hover effects."
+        },
+        {
+          "path": "frontend/src/components/RecipeFilters.tsx",
+          "operation": "create",
+          "description": "Create a filter component with controls for dietary type, meal category, prep time slider, and calorie range slider. Support multiple simultaneous filters. Emit filter change events to parent component."
+        },
+        {
+          "path": "frontend/src/data/mockRecipes.ts",
+          "operation": "create",
+          "description": "Create a data file containing at least 20 mock recipe objects with id, name, mealType, dietaryType, calories, protein, carbs, fat, prepTime, ingredients array, and instructions. Cover variety of meal types and dietary preferences."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for RecipeLibraryPage at path '/recipes'. Make it accessible to all users but require authentication for 'Add to Meal Plan' functionality."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create Progress Tracking page with charts, log-entry form, streaks, and milestones",
+      "acceptanceCriteria": [
+        "Weight and calorie line charts render with Chart.js using stored backend data",
+        "Log entry form submits new data point and chart updates immediately",
+        "Streak counter shows consecutive days with logged entries",
+        "At least 3 milestone badge types (e.g. 7-day streak, first 5 lb lost, 30 days logged)",
+        "Historical data table below charts with delete option per entry"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProgressTrackingPage.tsx",
+          "operation": "create",
+          "description": "Create the Progress Tracking page with line charts for weight over time, calorie adherence over time, and macro trend bars using Chart.js. Include a log-entry form for users to add daily weight, calories, macros, and notes. Display streak counters for consecutive logging days and milestone badges (7-day streak, first 5 lb lost, 30 days logged). Show a historical data table below charts with delete option per entry. Load progress entries from backend using getProgressEntries and save new entries using addProgressEntry. Chart updates immediately after form submission. Require authentication."
+        },
+        {
+          "path": "frontend/src/components/ProgressCharts.tsx",
+          "operation": "create",
+          "description": "Create a component rendering weight and calorie line charts using Chart.js. Accept progress entries array as props. Display trend lines with tooltips showing date and values. Use theme colors for chart styling."
+        },
+        {
+          "path": "frontend/src/components/ProgressLogForm.tsx",
+          "operation": "create",
+          "description": "Create a form component for logging daily progress with inputs for weight, calories, protein, carbs, fat, and notes. Validate inputs and emit submit event with form data. Show success feedback after submission."
+        },
+        {
+          "path": "frontend/src/components/MilestoneBadges.tsx",
+          "operation": "create",
+          "description": "Create a component displaying earned milestone badges. Calculate which milestones are achieved based on progress entries (e.g., 7-day streak, first 5 lb lost, 30 days logged). Display badge icon, title, and achievement date."
+        },
+        {
+          "path": "frontend/src/hooks/useProgressEntries.ts",
+          "operation": "create",
+          "description": "Create a custom hook that fetches and manages progress entries using getProgressEntries backend method. Support adding new entries with addProgressEntry and optimistic updates. Use React Query for caching and mutations."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for ProgressTrackingPage at path '/progress'. Wrap with authentication guard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Build Shopping List page with auto-generated ingredient list from meal plan",
+      "acceptanceCriteria": [
+        "List auto-populates from active meal plan ingredients on page load",
+        "Items grouped by category with category headers",
+        "Checkbox marks item as purchased with visual strikethrough",
+        "Custom item input appends to the relevant category",
+        "Checked state persists to backend",
+        "'Clear All' button resets checked states; 'Regenerate' repopulates from current meal plan"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ShoppingListPage.tsx",
+          "operation": "create",
+          "description": "Create the Shopping List page that auto-generates a consolidated ingredient list from the user's current week's meal plan on page load. Display items grouped by category (Produce, Protein, Dairy, Grains, Pantry) with category headers. Allow users to check off purchased items with visual strikethrough, add custom items to relevant categories, and clear the list. Checked state persists to backend using updateShoppingListItem. Include 'Clear All' button to reset checked states and 'Regenerate' button to repopulate from current meal plan. Load shopping list using getShoppingList and save changes using updateShoppingListItem and addShoppingListItem. Require authentication."
+        },
+        {
+          "path": "frontend/src/components/ShoppingListCategory.tsx",
+          "operation": "create",
+          "description": "Create a component displaying a category section of the shopping list with category header and list of items. Each item has a checkbox, name, quantity, and optional delete button. Support checking/unchecking items with strikethrough styling."
+        },
+        {
+          "path": "frontend/src/components/AddCustomItemForm.tsx",
+          "operation": "create",
+          "description": "Create a form component for adding custom shopping list items. Include inputs for item name, quantity, and category dropdown. Validate inputs and emit submit event."
+        },
+        {
+          "path": "frontend/src/hooks/useShoppingList.ts",
+          "operation": "create",
+          "description": "Create a custom hook that fetches and manages shopping list using getShoppingList backend method. Support adding items with addShoppingListItem, updating items with updateShoppingListItem, and removing items with removeShoppingListItem. Use React Query for caching and mutations."
+        },
+        {
+          "path": "frontend/src/utils/shoppingListGenerator.ts",
+          "operation": "create",
+          "description": "Create utility functions to generate a shopping list from a meal plan. Extract ingredients from meals, consolidate quantities, and group by category (Produce, Protein, Dairy, Grains, Pantry). Return array of ShoppingListItem objects."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for ShoppingListPage at path '/shopping-list'. Wrap with authentication guard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Build AI Chat page with simulated NutriBot conversation interface",
+      "acceptanceCriteria": [
+        "Chat UI shows user messages on the right and NutriBot messages on the left with avatar",
+        "NutriBot replies within 1–2 second simulated delay with a typing indicator",
+        "Responses are contextually matched to at least 10 distinct intent categories",
+        "Suggested quick-reply chips appear below each NutriBot message",
+        "Full conversation history is saved to and loaded from the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AIChatPage.tsx",
+          "operation": "create",
+          "description": "Create the AI Chat page with a chat interface styled as a conversation with 'NutriBot'. Display user messages on the right and NutriBot messages on the left with avatar. Implement simulated AI responses using intent-matched library covering nutrition questions, meal suggestions, calorie queries, and motivational messages. Show typing indicator during 1-2 second simulated delay before NutriBot reply. Display suggested quick-reply chips below each NutriBot message. Load chat history from backend using getChatHistory and save new messages using addChatMessage. Require authentication."
+        },
+        {
+          "path": "frontend/src/components/ChatMessageBubble.tsx",
+          "operation": "create",
+          "description": "Create a chat message bubble component that displays message content, sender avatar, timestamp, and alignment (left for bot, right for user). Use different styling for user vs. bot messages."
+        },
+        {
+          "path": "frontend/src/components/ChatInput.tsx",
+          "operation": "create",
+          "description": "Create a chat input component with text input field and send button. Support enter key submission. Disable input during typing indicator state."
+        },
+        {
+          "path": "frontend/src/components/TypingIndicator.tsx",
+          "operation": "create",
+          "description": "Create a typing indicator component showing animated dots to indicate NutriBot is composing a response."
+        },
+        {
+          "path": "frontend/src/components/QuickReplyChips.tsx",
+          "operation": "create",
+          "description": "Create a component displaying suggested quick-reply chips as clickable buttons below the last bot message. Emit click event with selected reply text."
+        },
+        {
+          "path": "frontend/src/utils/chatbotResponses.ts",
+          "operation": "create",
+          "description": "Create a simulated chatbot response system with at least 10 distinct intent categories (nutrition questions, meal suggestions, calorie queries, workout advice, motivation, recipe requests, dietary restrictions, progress encouragement, sleep tips, hydration reminders). Include intent detection function that matches user input to categories and returns appropriate response with quick-reply suggestions."
+        },
+        {
+          "path": "frontend/src/hooks/useChatHistory.ts",
+          "operation": "create",
+          "description": "Create a custom hook that fetches and manages chat history using getChatHistory backend method. Support adding new messages with addChatMessage. Use React Query for caching and mutations. Handle optimistic updates."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for AIChatPage at path '/chat'. Wrap with authentication guard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Create Settings page for profile, preferences, and account actions",
+      "acceptanceCriteria": [
+        "Profile section allows editing name and selecting avatar color/initial",
+        "Dietary preferences section mirrors the options from the AI Consultation intake form",
+        "Changes are saved to the backend with a success toast notification",
+        "Logout calls Internet Identity disconnect",
+        "Delete account triggers a confirmation modal before wiping backend data for the principal"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SettingsPage.tsx",
+          "operation": "create",
+          "description": "Create the Settings page where authenticated users can view and update their profile (name, email display, avatar color), dietary preferences mirroring AI Consultation options, and notification preferences toggles. Include logout button that calls Internet Identity disconnect and clears cached data. Include delete account button that triggers a confirmation modal before calling deleteAccount backend method. Save changes using saveCallerUserProfile with success toast notification. Require authentication using the authorization component."
+        },
+        {
+          "path": "frontend/src/components/ProfileSettingsSection.tsx",
+          "operation": "create",
+          "description": "Create a section component for editing profile settings including name input, email display input, and avatar color picker. Display avatar preview with user initial."
+        },
+        {
+          "path": "frontend/src/components/DietaryPreferencesSection.tsx",
+          "operation": "create",
+          "description": "Create a section component for selecting dietary preferences with checkboxes or multi-select matching the options from AI Consultation (vegan, vegetarian, keto, paleo, gluten-free, dairy-free, etc.)."
+        },
+        {
+          "path": "frontend/src/components/NotificationPreferencesSection.tsx",
+          "operation": "create",
+          "description": "Create a section component with toggle switches for email and push notification preferences."
+        },
+        {
+          "path": "frontend/src/components/DeleteAccountModal.tsx",
+          "operation": "create",
+          "description": "Create a confirmation modal for account deletion with warning message, password/confirmation input, cancel button, and delete button. Emit confirm event when user confirms deletion."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for SettingsPage at path '/settings'. Wrap with authentication guard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Build About Us page with brand story, team grid, mission, and press mentions",
+      "acceptanceCriteria": [
+        "Brand story section with headline and supporting paragraphs",
+        "Team grid with at least 4 mock team member cards",
+        "Mission statement displayed in a visually distinct quote or banner block",
+        "Press strip with at least 4 placeholder media logos"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AboutUsPage.tsx",
+          "operation": "create",
+          "description": "Create the About Us page featuring a brand story section with headline and supporting paragraphs about NutriAI Pro's mission to democratize personalized nutrition. Include a team grid with at least 4 mock team member cards showing name, role, avatar placeholder, and bio. Display company mission statement in a visually distinct quote or banner block with gradient background. Add a press/media mentions strip with at least 4 placeholder media logos at the bottom."
+        },
+        {
+          "path": "frontend/src/components/TeamMemberCard.tsx",
+          "operation": "create",
+          "description": "Create a team member card component displaying avatar placeholder, name, role, and bio text. Use neumorphic card styling consistent with the theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for AboutUsPage at path '/about' as a publicly accessible page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Build Blog page with featured article, filterable grid, and newsletter signup",
+      "acceptanceCriteria": [
+        "Featured hero article at top with large image area, title, and read more CTA",
+        "Category filter tabs narrow displayed articles",
+        "At least 8 mock article cards in the grid",
+        "Newsletter signup form with email input and submit button (no backend needed)",
+        "Clicking an article card shows a mock article detail modal or expanded view"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BlogPage.tsx",
+          "operation": "create",
+          "description": "Create the Blog page with a featured article hero at the top using the generated blog hero banner image from frontend/public/assets/generated/blog-hero-banner.dim_1200x400.png. Below the hero, display a filterable article card grid with category tabs (Nutrition, Fitness, Recipes, Wellness). Include at least 8 mock blog articles with title, category tag, date, read-time, and excerpt. Add a newsletter signup form with email input and submit button (client-side only). Clicking an article card opens a mock article detail modal with full content."
+        },
+        {
+          "path": "frontend/src/components/BlogArticleCard.tsx",
+          "operation": "create",
+          "description": "Create a blog article card component displaying image placeholder, category badge, title, date, read-time, and excerpt. Use neumorphic card styling with hover effects."
+        },
+        {
+          "path": "frontend/src/components/ArticleDetailModal.tsx",
+          "operation": "create",
+          "description": "Create a modal component displaying full article content including hero image, title, author info, date, read-time, category, and body content with multiple paragraphs and headings. Include close button."
+        },
+        {
+          "path": "frontend/src/components/NewsletterSignupForm.tsx",
+          "operation": "create",
+          "description": "Create a newsletter signup form component with email input, subscribe button, and success message display. Validate email format. No backend submission required, show success message after validation."
+        },
+        {
+          "path": "frontend/src/data/mockBlogArticles.ts",
+          "operation": "create",
+          "description": "Create a data file containing at least 8 mock blog article objects with id, title, category (Nutrition, Fitness, Recipes, Wellness), date, readTime, excerpt, and full content. Cover variety of topics."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for BlogPage at path '/blog' as a publicly accessible page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Build Contact/Support page with form, FAQ accordion, and support channels",
+      "acceptanceCriteria": [
+        "Contact form validates all fields before submission",
+        "Submission shows a success confirmation message (no backend needed)",
+        "FAQ accordion expands/collapses individual entries with smooth animation",
+        "Support channel cards display clearly with icons"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ContactSupportPage.tsx",
+          "operation": "create",
+          "description": "Create the Contact/Support page with a contact form (name, email, subject, message) that validates all fields before submission and shows a success confirmation message (no backend submission). Include a FAQ accordion with at least 8 entries covering common questions about the platform, features, pricing, and technical support. Add a support channel section with cards for email, chat, and office hours displayed with icons."
+        },
+        {
+          "path": "frontend/src/components/ContactForm.tsx",
+          "operation": "create",
+          "description": "Create a contact form component with inputs for name, email, subject dropdown, and message textarea. Validate all fields. Show success message after validation. No backend submission required."
+        },
+        {
+          "path": "frontend/src/components/SupportChannelCard.tsx",
+          "operation": "create",
+          "description": "Create a support channel card component displaying icon, channel name (Email, Chat, Office Hours), description, and contact details. Use neumorphic card styling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for ContactSupportPage at path '/contact' as a publicly accessible page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Apply consistent visual theme across all pages with neumorphic styling, animations, and responsive navigation",
+      "acceptanceCriteria": [
+        "All pages use the defined color palette consistently",
+        "Poppins applied to all headings; Inter to all body text",
+        "Cards use neumorphic box-shadow style",
+        "Scroll-triggered animations activate when elements enter the viewport",
+        "Fixed header collapses to hamburger menu on screens below 768px",
+        "Footer present on all public pages with navigation links and social icons"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to include theme variables for primary green (#4CAF50), secondary blue (#2196F3), accent orange (#FF9800). Import Poppins font for headings and Inter font for body text. Define neumorphic shadow utility classes. Set base typography rules with Poppins for h1-h6 and Inter for body text. Include smooth scroll behavior and transition utilities."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors (primary green #4CAF50, secondary blue #2196F3, accent orange #FF9800). Configure font families to include Poppins for headings and Inter for body. Add custom box-shadow utilities for neumorphic cards. Configure animation utilities for fade-up and slide transitions."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create a fixed header component with the NutriAI Pro logo from frontend/public/assets/generated/nutriai-logo.dim_200x200.png, navigation links (Home, Features, Pricing, About, Blog, Contact), and login/logout button using the authorization component. On screens below 768px, collapse navigation to a hamburger menu with slide-out drawer. Use sticky positioning and apply theme colors."
+        },
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "create",
+          "description": "Create a footer component with navigation links organized in columns (Product, Resources, Company), social media icons, copyright notice, and NutriAI Pro branding. Display on all public pages. Use theme colors and neumorphic styling for consistency."
+        },
+        {
+          "path": "frontend/src/components/MobileMenu.tsx",
+          "operation": "create",
+          "description": "Create a mobile menu component that slides in from the side with navigation links, close button, and login/logout button. Include smooth open/close animations."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout component that wraps page content with Header and Footer. Accept children prop for page content. Apply consistent padding and max-width constraints."
+        },
+        {
+          "path": "frontend/src/hooks/useScrollAnimation.ts",
+          "operation": "create",
+          "description": "Create a custom hook using Intersection Observer to detect when elements enter the viewport and trigger fade-up animations. Return ref and isVisible state. Support configurable threshold and root margin."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all page routes with the Layout component to ensure consistent Header and Footer across all pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Wire generated images (logo and hero illustration) into the application",
+      "acceptanceCriteria": [
+        "Logo image used in the header and favicon area",
+        "Hero illustration rendered on the Homepage hero section",
+        "Both images served from frontend/public/assets/generated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Update Header component to use the generated NutriAI Pro logo from frontend/public/assets/generated/nutriai-logo.dim_200x200.png in the header navigation area. Ensure the logo links to the homepage."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Update HomePage hero section to render the generated hero illustration from frontend/public/assets/generated/hero-illustration.dim_800x600.png. Position the illustration on the right side of the hero content on desktop, above the content on mobile."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update the favicon link to use the generated NutriAI Pro logo from frontend/public/assets/generated/nutriai-logo.dim_200x200.png."
+        },
+        {
+          "path": "frontend/src/pages/BlogPage.tsx",
+          "operation": "modify",
+          "description": "Update BlogPage to use the generated blog hero banner image from frontend/public/assets/generated/blog-hero-banner.dim_1200x400.png in the featured article hero section."
+        }
+      ]
+    }
+  ]
+}
